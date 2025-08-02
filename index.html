@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Luxury Hotel & Restaurant</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; line-height: 1.6; color: #333; }
+
+    header {
+      background: rgba(0,0,0,0.7);
+      color: white;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 20px;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+    }
+    .nav-links li {
+      margin-left: 20px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+    }
+
+    .hero {
+      height: 100vh;
+      background-color: rgb(19, 231, 231);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .hero button {
+      padding: 12px 25px;
+      background: #d4af37;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    section {
+      padding: 60px 20px;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+    }
+
+    .rooms, .restaurant {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .room-card, .restaurant-card {
+      background: #fff;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      overflow: hidden;
+      width: 300px;
+    }
+    .room-card img, .restaurant-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .room-card div, .restaurant-card div {
+      padding: 15px;
+    }
+
+    .testimonials {
+      text-align: center;
+      background: #f9f9f9;
+    }
+    .testimonial-slide {
+      max-width: 800px;
+      margin: auto;
+      display: none;
+    }
+    .testimonial-slide.active {
+      display: block;
+    }
+    .testimonial-slide p {
+      font-style: italic;
+      font-size: 1.1rem;
+    }
+    .author {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .testimonial-nav {
+      margin-top: 20px;
+    }
+    .testimonial-nav button {
+      border: none;
+      background: #d4af37;
+      color: white;
+      padding: 10px;
+      margin: 0 5px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #222;
+      color: #fff;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    @media(max-width: 768px) {
+      .nav-links {
+        flex-direction: column;
+        display: none;
+        background: rgba(0,0,0,0.9);
+        position: absolute;
+        right: 0;
+        top: 60px;
+        padding: 20px;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .menu-toggle {
+        font-size: 1.5rem;
+        cursor: pointer;
+        display: block;
+      }
+    }
+    .menu-toggle {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">Luxury Hotel</div>
+      <div class="menu-toggle">&#9776;</div>
+      <ul class="nav-links">
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#restaurant">Restaurant</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Welcome to LuxuryStay Hotel & Restaurant</h1>
+    <button onclick="document.getElementById('rooms').scrollIntoView()">View Rooms</button>
+  </div>
+</section>
+
+<section id="rooms">
+  <h2 class="section-title">Our Rooms</h2>
+  <div class="rooms">
+    <div class="room-card">
+      <img src="Room1.jpg" alt="Room">
+      <div>
+        <h3>Royal Suite</h3>
+        <p>King-sized bed, ocean view, spa access included.</p>
+      </div>
+    </div>
+    <div class="room-card">
+      <img src="Room2.jpg" alt="Room">
+      <div>
+        <h3>Deluxe Room</h3>
+        <p>Elegant space with modern decor and city view.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="restaurant">
+  <h2 class="section-title">Our Restaurant</h2>
+  <div class="restaurant">
+    <div class="restaurant-card">
+      <img src="restaurant.jpg" alt="Restaurant">
+      <div>
+        <h3>Fine Dining</h3>
+        <p>Experience gourmet dishes made by our world-class chefs.</p>
+      </div>
+    </div>
+    <div class="restaurant-card">
+      <img src="interior.jpg" alt="Interior">
+      <div>
+        <h3>Ambiance</h3>
+        <p>Luxurious setting with romantic lighting and live music.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials" class="testimonials">
+  <h2 class="section-title">What Our Guests Say</h2>
+  <div class="testimonial-slide active">
+    <p>"Best hotel experience ever! The staff were incredibly welcoming and the food was divine!"</p>
+    <div class="author">— Abhishek Yadav</div>
+  </div>
+  <div class="testimonial-slide">
+    <p>"Loved the room! Super clean, classy, and the view was stunning."</p>
+    <div class="author">Mukund Yadav </div>
+  </div>
+  <div class="testimonial-slide">
+    <p>"Perfect place for a romantic getaway. The ambiance and service were top-notch."</p>
+    <div class="author">— Sujeet Yadav</div>
+  </div>
+  <div class="testimonial-nav">
+    <button onclick="showTestimonial(0)">1</button>
+    <button onclick="showTestimonial(1)">2</button>
+    <button onclick="showTestimonial(2)">3</button>
+  </div>
+</section>
+
+<footer id="contact">
+  <p>&copy; 2025 LuxuryStay Hotel & Restaurant. All rights reserved.</p>
+</footer>
+
+<script>
+  
+  document.querySelector('.menu-toggle').addEventListener('click', () => {
+    document.querySelector('.nav-links').classList.toggle('active');
+  });
+
+  
+  function showTestimonial(index) {
+    const slides = document.querySelectorAll('.testimonial-slide');
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === index);
+    });
+  }
+</script>
+
+</body>
+</html>
